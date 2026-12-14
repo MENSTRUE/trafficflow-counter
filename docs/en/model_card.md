@@ -1,43 +1,12 @@
-# Day 59 TrafficFlow Counter: Model Card
+# Model Card — TrafficFlow Counter (`csrnet` / `traffic_counter.onnx`)
 
-## Intended use
-Research prototype for counting vehicles per image inside the ROI in congested scenes. Not a traffic-flow measurement and not a safety system.
+## 1. Identity & Intended Use
+- **Champion Model:** `csrnet` exported to `models/traffic_counter.onnx` (`65.06 MB`, Git LFS), benchmarked against `mobile_density` (`models/mobile_density.pt`).
+- **Intended Use:** Vehicle count estimation per image inside the ROI on congested road imagery (`640x480` RGB).
+- **Out-of-Scope Use:** Not temporal traffic flow, speed, queue length, per-vehicle detection, or safety/cross-camera generalization.
 
-## Data and split
-Official split: True
-
-| split | images | vehicles | mean_count | scenes_roi |
-|---|---|---|---|---|
-| test | 421 | 16652 | 39.553 | 421 |
-| train | 403 | 13535 | 33.586 | 403 |
-| val | 420 | 16523 | 39.340 | 420 |
-
-## Validation
-| model | GAME0 | GAME1 | GAME2 | GAME3 | parameters |
-|---|---|---|---|---|---|
-| csrnet | 3.870 | 5.818 | 8.107 | 12.672 | 16263489 |
-| mobile_density | 5.379 | 7.730 | 10.159 | 15.067 | 252961 |
-| baseline_uniform | 16.670 | 28.105 | 36.230 | 43.200 | 0 |
-
-Champion: `csrnet`, scale 1.015
-
-## Held-out test
-| system | GAME0 | GAME1 | GAME2 | GAME3 | MAE | RMSE | bias | rel_error | R2 |
-|---|---|---|---|---|---|---|---|---|---|
-| model | 3.572 | 5.676 | 8.010 | 12.545 | 3.572 | 5.051 | -1.664 | 0.090 | 0.900 |
-| baseline_uniform | 13.253 | 24.949 | 34.900 | 41.834 | 13.253 | 17.009 | -1.107 | 0.335 | -0.135 |
-
-95% CI GAME0: 3.25 - 3.93
-
-![Evaluation](../../assets/plots/03_test_evaluation.png)
-
-## ONNX
-Passed: True, 65.1 MB, median 1073 ms (CPU)
-
-## Limitations
-- Camera IDs are unavailable and ROIs are nearly unique per image, so scene overlap cannot be inferred; the literature reports shared scenes between train and test. Do not claim cross-camera generalisation.
-- An ROI is required; counts outside it are not meaningful.
-- Density maps do not claim per-vehicle localisation.
-- Flow (vehicles per time) and speed are not evaluated.
-- traffic_counts_datasd.csv is not used.
-- Check the TRANCOS licence at the original source before redistribution.
+## 2. Inputs, Outputs & Held-Out Test Performance (`421` Images)
+- **Input:** `float32` `(N, 3, 480, 640)` RGB `[0.0, 1.0]`.
+- **Output:** Density map `(N, 1, 60, 80)` -> bilinear upsample `480x640` -> `/64` -> `*ROI` -> `sum` -> `*1.015`.
+- **Test Metrics:** `GAME(0) / MAE = 3.572` (`95% CI: 3.25 – 3.93`), `GAME(1) = 5.676`, `GAME(2) = 8.010`, `GAME(3) = 12.545`, `RMSE = 5.051`, `R2 = 0.900`, `rel_error = 0.090`.
+- **ONNX Parity:** `max_abs_density_diff = 1.94e-7`, `max_abs_count_diff = 7.63e-6`, `median_ms_cpu = 1073.35 ms` (batch 1 forward pass on notebook benchmark host).

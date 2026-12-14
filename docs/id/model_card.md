@@ -1,43 +1,12 @@
-# Day 59 TrafficFlow Counter: Model Card
+# Model Card — TrafficFlow Counter (`csrnet` / `traffic_counter.onnx`)
 
-## Penggunaan
-Prototipe riset untuk menghitung kendaraan per gambar pada kemacetan, di dalam ROI. Bukan pengukuran arus lalu lintas dan bukan sistem keselamatan.
+## 1. Identitas & Intended Use
+- **Model Champion:** `csrnet` diekspor ke `models/traffic_counter.onnx` (`65.06 MB`, Git LFS), dengan pembanding `mobile_density` (`models/mobile_density.pt`).
+- **Intended Use:** Estimasi jumlah kendaraan per gambar di dalam ROI pada citra kemacetan jalan raya (`640x480` RGB).
+- **Out-of-Scope Use:** Bukan pengukuran arus lalu lintas per waktu (*flow*), kecepatan, antrean, deteksi per objek, atau sistem keselamatan/generalisasi lintas-kamera.
 
-## Data dan split
-Official split: True
-
-| split | images | vehicles | mean_count | scenes_roi |
-|---|---|---|---|---|
-| test | 421 | 16652 | 39.553 | 421 |
-| train | 403 | 13535 | 33.586 | 403 |
-| val | 420 | 16523 | 39.340 | 420 |
-
-## Validasi
-| model | GAME0 | GAME1 | GAME2 | GAME3 | parameters |
-|---|---|---|---|---|---|
-| csrnet | 3.870 | 5.818 | 8.107 | 12.672 | 16263489 |
-| mobile_density | 5.379 | 7.730 | 10.159 | 15.067 | 252961 |
-| baseline_uniform | 16.670 | 28.105 | 36.230 | 43.200 | 0 |
-
-Champion: `csrnet`, scale 1.015
-
-## Test held-out
-| system | GAME0 | GAME1 | GAME2 | GAME3 | MAE | RMSE | bias | rel_error | R2 |
-|---|---|---|---|---|---|---|---|---|---|
-| model | 3.572 | 5.676 | 8.010 | 12.545 | 3.572 | 5.051 | -1.664 | 0.090 | 0.900 |
-| baseline_uniform | 13.253 | 24.949 | 34.900 | 41.834 | 13.253 | 17.009 | -1.107 | 0.335 | -0.135 |
-
-95% CI GAME0: 3.25 - 3.93
-
-![Evaluation](../../assets/plots/03_test_evaluation.png)
-
-## ONNX
-Passed: True, 65.1 MB, median 1073 ms (CPU)
-
-## Keterbatasan
-- ID kamera tidak tersedia dan ROI hampir unik per gambar, sehingga tumpang-tindih scene tidak dapat disimpulkan; literatur melaporkan scene yang sama muncul di train dan test. Jangan klaim generalisasi lintas-kamera.
-- ROI wajib; hitungan di luar ROI tidak bermakna.
-- Density map tidak mengklaim lokalisasi tiap kendaraan.
-- Arus (kendaraan per waktu) dan kecepatan tidak dievaluasi.
-- traffic_counts_datasd.csv tidak dipakai.
-- Periksa lisensi TRANCOS di sumber asli sebelum redistribusi.
+## 2. Input, Output & Performa Held-Out Test (`421` Gambar)
+- **Input:** `float32` `(N, 3, 480, 640)` RGB `[0.0, 1.0]`.
+- **Output:** *Density map* `(N, 1, 60, 80)` -> *upsample bilinear* `480x640` -> `/64` -> `*ROI` -> `sum` -> `*1.015`.
+- **Test Metrics:** `GAME(0) / MAE = 3.572` (`95% CI: 3.25 – 3.93`), `GAME(1) = 5.676`, `GAME(2) = 8.010`, `GAME(3) = 12.545`, `RMSE = 5.051`, `R2 = 0.900`, `rel_error = 0.090`.
+- **ONNX Parity:** `max_abs_density_diff = 1.94e-7`, `max_abs_count_diff = 7.63e-6`, `median_ms_cpu = 1073.35 ms` (1 gambar, forward model pada benchmark notebook).

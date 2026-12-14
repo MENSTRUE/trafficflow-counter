@@ -1,12 +1,16 @@
-# models/
+# Models — TrafficFlow Counter (Day 59)
 
-Checkpoint dan model ekspor. Dihasilkan oleh notebook Day 59 dari eksekusi nyata; tidak ada model yang dilatih ulang di luar notebook.
+Direktori ini menyimpan model champion ONNX, checkpoint PyTorch, dan metadata model. **Folder ini tidak pernah di-ignore oleh Git.**
 
-**Champion:** `csrnet` (dipilih di validation GAME(0)). **Skala kalibrasi:** 1.015. **Input:** `N x 3 x 480 x 640` RGB float [0,1]. **Output:** density `N x 1 x 60 x 80`; jumlah = hitungan. Pasca-pemrosesan lengkap di `model_metadata.json`. Verifikasi ONNX: `passed=True`. Checksum ada di `reports/artifact_manifest.json`.
-
-| File | Deskripsi | Ukuran |
+## Inventaris Artefak Model
+| Berkas | Peran | Penyimpanan |
 |---|---|---|
-| `csrnet.pt` | Checkpoint PyTorch CSRNet (state_dict terbaik di validation) | 65063.0 KB |
-| `mobile_density.pt` | Checkpoint PyTorch MobileDensity | 1067.1 KB |
-| `model_metadata.json` | Kontrak input/output dan pasca-pemrosesan | 0.6 KB |
-| `traffic_counter.onnx` | Model champion dalam ONNX (gambar -> density map) | 65062.2 KB |
+| `traffic_counter.onnx` | Model champion `csrnet` (`16,263,489` parameter, `65.06 MB`, input `[1, 3, 480, 640]`, output `[1, 1, 60, 80]`) | **Git LFS** |
+| `csrnet.pt` | Checkpoint PyTorch `csrnet` terbaik di validasi (`val GAME(0) = 3.870`) | Git |
+| `mobile_density.pt` | Checkpoint PyTorch `mobile_density` (`252,961` parameter, `val GAME(0) = 5.379`) | Git |
+| [`model_metadata.json`](model_metadata.json) | Kontrak input/output, pasca-pemrosesan, skala kalibrasi `1.015`, dan metadata eksperimen | Git |
+
+## Resep Inferensi Tanpa Training Ulang
+1. Jalankan `git lfs pull` lalu verifikasi SHA-256 terhadap [`../reports/artifact_manifest.json`](../reports/artifact_manifest.json).
+2. *Resize bilinear* gambar RGB ke `640x480`, bagi `255.0` (`float32` `(1, 3, 480, 640)`).
+3. Jalankan `onnxruntime.InferenceSession` (`CPUExecutionProvider`) -> *upsample bilinear* output ke `480x640` -> bagi `64` -> kalikan ROI -> jumlahkan -> kalikan `1.015`.
