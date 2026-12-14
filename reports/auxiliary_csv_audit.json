@@ -1,0 +1,20 @@
+{
+  "traffic_counts_datasd.csv": {
+    "rows_read": 2670,
+    "columns": [
+      "adt_ba",
+      "date",
+      "adt_ab",
+      "direction_ba",
+      "file_name",
+      "direction_ab",
+      "location",
+      "objectid",
+      "adt_total",
+      "lat",
+      "lng"
+    ],
+    "used_for_training": false,
+    "note": "Data terpisah; tidak ada kunci penghubung ke gambar TRANCOS."
+  }
+}

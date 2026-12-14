@@ -1,0 +1,7 @@
+{
+  "skipped": {},
+  "pretrained": {
+    "csrnet": true,
+    "mobile_density": true
+  }
+}

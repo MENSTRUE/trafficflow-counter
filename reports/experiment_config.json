@@ -1,0 +1,40 @@
+{
+  "config": {
+    "data_root": "/kaggle/input/datasets/loliwibu/day-59",
+    "out_dir": "/kaggle/working/day59_trancos_counting",
+    "seed": 42,
+    "target_hw": [
+      480,
+      640
+    ],
+    "crop_hw": [
+      384,
+      512
+    ],
+    "sigma_at_640": 8.0,
+    "density_scale": 100.0,
+    "batch": 8,
+    "epochs": 50,
+    "patience": 10,
+    "lr_backbone": 2e-05,
+    "lr_head": 0.0001,
+    "weight_decay": 1e-05,
+    "pretrained": true,
+    "published_total_vehicles": 46796,
+    "published_split": [
+      403,
+      420,
+      421
+    ]
+  },
+  "environment": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "torchvision": "0.26.0+cu130",
+    "numpy": "2.1.3",
+    "pandas": "2.3.3",
+    "device": "cuda",
+    "gpu": "Tesla T4",
+    "smoke_test": false
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "official_split": true,
+  "split_sizes": {
+    "train": 403,
+    "val": 420,
+    "test": 421
+  },
+  "published_split": [
+    403,
+    420,
+    421
+  ],
+  "listed_images_not_found": {
+    "training": 0,
+    "validation": 0,
+    "test": 0
+  },
+  "index_overlap": {
+    "train&val": 0,
+    "train&test": 0,
+    "val&test": 0
+  },
+  "exact_md5_overlap": 0,
+  "unique_roi_ids_per_split": {
+    "train": 403,
+    "val": 420,
+    "test": 421
+  },
+  "unique_roi_ids_total": 1244,
+  "test_images_with_roi_seen_in_train": 0.0,
+  "val_images_with_roi_seen_in_train": 0.0,
+  "roi_proxy_informative": false,
+  "note": "ID kamera tidak tersedia; ROI dipakai sebagai proksi scene. Jika ROI hampir unik per gambar, proksi ini tidak informatif dan tumpang-tindih scene tidak bisa disimpulkan."
+}

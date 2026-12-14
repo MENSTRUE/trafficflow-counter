@@ -1,0 +1,14 @@
+{
+  "max_abs_density_diff": 1.9371509552001953e-07,
+  "max_abs_count_diff": 7.62939453125e-06,
+  "size_mb": 65.062227,
+  "median_ms_cpu": 1073.3539494999604,
+  "input_shape": [
+    1,
+    3,
+    480,
+    640
+  ],
+  "latency_scope": "ONNX Runtime CPU, 1 gambar, hanya forward model, mesin notebook ini",
+  "passed": true
+}

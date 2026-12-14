@@ -1,0 +1,27 @@
+{
+  "task": "vehicle_counting_density_regression",
+  "architecture": "csrnet",
+  "input": {
+    "shape": [
+      "batch",
+      3,
+      480,
+      640
+    ],
+    "dtype": "float32",
+    "range": [
+      0,
+      1
+    ],
+    "channel_order": "RGB",
+    "preprocessing": "resize bilinear ke 640x480"
+  },
+  "output": "density [batch,1,H/8,W/8], jumlah = hitungan",
+  "postprocessing": "bilinear upsample ke HxW, bagi 64, kalikan ROI, jumlahkan, kalikan scale",
+  "scale": 1.015,
+  "density_sigma_at_640": 8.0,
+  "dataset": "TRANCOS v3",
+  "official_split": true,
+  "pretrained": true,
+  "smoke_test": false
+}

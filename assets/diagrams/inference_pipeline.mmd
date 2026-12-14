@@ -1,0 +1,8 @@
+flowchart LR
+    A[Gambar RGB] --> B[Resize bilinear ke 640x480, bagi 255]
+    B --> C[Model density ONNX]
+    C --> D[Density map 1/8 resolusi]
+    D --> E[Upsample bilinear ke 640x480, bagi 64]
+    E --> F[Kalikan ROI]
+    F --> G[Jumlahkan lalu kalikan scale = hitungan kendaraan]
+    F --> H[Jumlah per grid 2^L x 2^L untuk GAME]

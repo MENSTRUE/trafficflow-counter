@@ -1,0 +1,26 @@
+{
+  "images": 1244,
+  "original_sizes": {
+    "640x480": 1244
+  },
+  "annotation_sources": {
+    "dots.png": 1244
+  },
+  "mask_sources": {
+    "mask.mat": 1244
+  },
+  "set_ids": 3,
+  "unique_roi_masks": 1244,
+  "points_total": 46715,
+  "points_in_roi": 46710,
+  "published_total_vehicles": 46796,
+  "images_without_annotation": 0,
+  "images_without_roi": 0,
+  "images_with_zero_count": 0,
+  "exact_duplicate_images": 3,
+  "count_min": 9,
+  "count_median": 36.0,
+  "count_max": 107,
+  "roi_fraction_mean": 0.38398911127579044,
+  "note": "Selisih points_total terhadap angka publikasi adalah indikator, bukan bukti kesalahan; perbedaan parsing titik (misalnya titik yang menyatu pada dots.png) dapat memengaruhi jumlah."
+}
